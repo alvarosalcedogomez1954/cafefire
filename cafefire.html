@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CafeFire | Recarga Premium de Café en Cápsulas</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  background:#f6f1eb;
+  color:#2b1a12;
+}
+
+/* HEADER */
+header{
+  background:#2d1a12;
+  color:white;
+  padding:18px 10%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+nav a{
+  color:white;
+  margin-left:15px;
+  text-decoration:none;
+  font-weight:500;
+}
+
+/* HERO */
+.hero{
+  height:85vh;
+  background:linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.65)),
+  url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1600');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  padding:20px;
+}
+
+.hero h1{
+  font-size:3.2rem;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.hero p{
+  font-size:1.2rem;
+  max-width:700px;
+  margin:auto;
+  opacity:.95;
+}
+
+.btn{
+  margin-top:25px;
+  display:inline-block;
+  background:#c77a3d;
+  color:white;
+  padding:14px 30px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* SECCIONES */
+section{
+  padding:80px 10%;
+}
+
+h2{
+  font-size:2rem;
+  margin-bottom:15px;
+}
+
+.subtitle{
+  color:#6a4a3b;
+  margin-bottom:40px;
+  max-width:750px;
+}
+
+/* CARDS */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:14px;
+  box-shadow:0 10px 25px rgba(0,0,0,.08);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card h3{
+  margin-bottom:10px;
+  color:#3a2318;
+}
+
+/* BANNER */
+.banner{
+  background:#5c3420;
+  color:white;
+  text-align:center;
+  padding:70px 10%;
+}
+
+.banner h2{
+  color:white;
+}
+
+/* CONTACTO */
+.contact{
+  background:#fff;
+  border-radius:12px;
+  padding:30px;
+  box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+footer{
+  background:#1e120c;
+  color:white;
+  text-align:center;
+  padding:30px;
+  margin-top:40px;
+}
+
+.recarga{
+  color:#c77a3d;
+  font-weight:600;
+}
+/* ANIMACIONES SUAVES */
+section{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all .8s ease;
+}
+
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* COBERTURA MEJORADA (solo visual) */
+#cobertura .card{
+  text-align:center;
+  font-weight:500;
+}
+
+#cobertura .card i{
+  display:block;
+  font-size:24px;
+  color:#c77a3d;
+  margin-bottom:10px;
+}
+
+/* BOTÓN WHATSAPP */
+.whatsapp{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  width:60px;
+  height:60px;
+  background:#25d366;
+  color:white;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  box-shadow:0 10px 20px rgba(0,0,0,.2);
+  text-decoration:none;
+  z-index:999;
+  transition:.3s;
+}
+
+.whatsapp:hover{
+  transform:scale(1.1);
+}
+
+/* SOBRE NOSOTROS */
+#nosotros .about-box{
+  background:#fff;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,.05);
+  line-height:1.7;
+}
+.banner{
+  position:relative;
+  overflow:hidden;
+}
+
+.banner::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:radial-gradient(circle, rgba(255,255,255,0.08), transparent);
+  pointer-events:none;
+}
+.premium-hero{
+  padding:100px 10%;
+  text-align:center;
+}
+
+.premium-content{
+  max-width:1000px;
+  margin:auto;
+}
+
+.premium-text{
+  font-size:1.2rem;
+  margin:20px auto 50px;
+  max-width:800px;
+  line-height:1.7;
+  opacity:.95;
+}
+
+/* STATS */
+.premium-stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+
+.stat{
+  background:white;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 15px 30px rgba(0,0,0,.08);
+  transition:.3s;
+}
+
+.stat:hover{
+  transform:translateY(-8px);
+}
+
+.stat i{
+  font-size:30px;
+  color:#c77a3d;
+  margin-bottom:10px;
+}
+
+.stat h3{
+  margin-bottom:8px;
+  color:#3a2318;
+}
+section{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all .8s ease;
+}
+
+section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+.card, .city{
+  transition: all .3s ease;
+}
+
+.card:hover, .city:hover{
+  transform: translateY(-8px) scale(1.02);
+  box-shadow:0 20px 35px rgba(0,0,0,.12);
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-50%;
+  width:50%;
+  height:100%;
+  background:linear-gradient(to right, transparent, rgba(255,255,255,0.08), transparent);
+  transform:skewX(-20deg);
+  animation:shine 6s infinite;
+}
+
+.hero{
+  position:relative;
+  overflow:hidden;
+}
+
+@keyframes shine{
+  0%{ left:-60%; }
+  50%{ left:120%; }
+  100%{ left:120%; }
+}
+.navbar{
+  background:rgba(45,26,18,0.95);
+  backdrop-filter: blur(10px);
+  position:sticky;
+  top:0;
+  z-index:1000;
+  padding:18px 10%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.navbar h1{
+  color:white;
+  font-size:1.4rem;
+}
+
+.navbar nav{
+  display:flex;
+  gap:20px;
+}
+
+.navbar nav a{
+  position:relative;
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+  padding:8px 0;
+  transition:.3s;
+}
+
+/* efecto hover elegante */
+.navbar nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:0%;
+  height:2px;
+  background:#c77a3d;
+  transition:.3s;
+}
+
+.navbar nav a:hover{
+  color:#c77a3d;
+}
+
+.navbar nav a:hover::after{
+  width:100%;
+}
+/* NAV APP PREMIUM */
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  padding:18px 10%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(45,26,18,0.7);
+  backdrop-filter: blur(12px);
+  z-index:1000;
+  transition:.4s;
+}
+
+.navbar.scrolled{
+  background:#2d1a12;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.navbar h1{
+  color:white;
+  font-size:1.4rem;
+}
+
+/* NAV LINKS */
+.navbar nav{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.navbar nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+  transition:.3s;
+}
+
+.navbar nav a:hover{
+  color:#c77a3d;
+}
+
+/* BOTÓN DESTACADO */
+.btn-nav{
+  position:relative;
+  overflow:hidden;
+}
+
+.btn-nav::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:rgba(255,255,255,0.2);
+  transform:skewX(-20deg);
+  transition:.5s;
+}
+
+.btn-nav:hover::after{
+  left:120%;
+}
+
+/* HAMBURGUESA */
+.menu-toggle{
+  display:none;
+  font-size:24px;
+  color:white;
+  cursor:pointer;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+
+  .menu-toggle{
+    display:block;
+  }
+
+  .navbar nav{
+    position:absolute;
+    top:70px;
+    right:10%;
+    background:#2d1a12;
+    flex-direction:column;
+    width:220px;
+    padding:20px;
+    border-radius:12px;
+    display:none;
+  }
+
+  .navbar nav.active{
+    display:flex;
+  }
+}
+@media(max-width:768px){
+
+  .hero{
+    height:100vh;
+    padding:20px;
+  }
+
+  .hero h1{
+    font-size:2rem;
+    line-height:1.2;
+  }
+
+  .hero p{
+    font-size:1rem;
+    padding:0 10px;
+  }
+
+  .btn{
+    width:100%;
+    text-align:center;
+    padding:14px;
+  }
+}
+@media(max-width:768px){
+
+  .hero > div{
+    max-width:100%;
+  }
+
+  .hero h1{
+    word-break:break-word;
+  }
+
+  .hero p{
+    opacity:0.95;
+    line-height:1.6;
+  }
+}
+@media(max-width:768px){
+  .hero > div{
+    background:rgba(0,0,0,0.35);
+    padding:20px;
+    border-radius:16px;
+    backdrop-filter: blur(6px);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar" id="navbar">
+  <h1><i class="fas fa-coffee"></i> CafeFire</h1>
+
+  <div class="menu-toggle" id="menu-toggle">
+    <i class="fas fa-bars"></i>
+  </div>
+
+  <nav id="nav-menu">
+    <a href="#servicios"><i class="fas fa-box"></i> Servicios</a>
+    <a href="#cobertura"><i class="fas fa-location-dot"></i> Cobertura</a>
+    <a href="#nosotros"><i class="fas fa-users"></i> Nosotros</a>
+    <a href="#contacto"><i class="fas fa-envelope"></i> Contacto</a>
+
+    <a class="btn-nav" href="#contacto">
+      <i class="fas fa-bolt"></i> Recarga
+    </a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h1>Recarga de Café en Cápsulas Premium</h1>
+    <p>
+      Transformamos tu experiencia de café con un sistema inteligente de 
+      <span class="recarga">recarga</span> de cápsulas. 
+      Más sabor, menos costo y una forma más consciente de disfrutar café de calidad.
+    </p>
+    <a class="btn" href="#contacto"><i class="fas fa-bolt"></i> Solicitar Recarga</a>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <h2><i class="fas fa-mug-hot"></i> Experiencia de Recarga</h2>
+  <p class="subtitle">
+    Nuestra propuesta de <span class="recarga">recarga</span> está diseñada para quienes buscan sabor intenso,
+    ahorro inteligente y una experiencia de café más sostenible.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3><i class="fas fa-coins"></i> Recarga Inteligente</h3>
+      <p>
+        Disfruta una <span class="recarga">recarga</span> que reduce costos sin sacrificar calidad.
+        Café premium al mejor precio.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3><i class="fas fa-leaf"></i> Recarga Sostenible</h3>
+      <p>
+        Con nuestra <span class="recarga">recarga</span> de cápsulas reutilizables ayudas al planeta
+        reduciendo residuos innecesarios.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3><i class="fas fa-truck-fast"></i> Recarga a Domicilio</h3>
+      <p>
+        Recibe tu <span class="recarga">recarga</span> directamente en casa u oficina con total comodidad.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- CONTACTO -->
+<section id="contacto">
+  <h2><i class="fas fa-envelope"></i> Contacto</h2>
+
+  <div class="contact">
+    <p><i class="fas fa-envelope"></i> coffe@gmail.com</p>
+    <p><i class="fas fa-location-dot"></i> Cra. 5 #31A 50, Cali, Valle del Cauca</p>
+    <p><i class="fab fa-whatsapp"></i> WhatsApp: 3158854372</p>
+  </div>
+</section>
+<!-- COBERTURA -->
+<section id="cobertura">
+  <h2><i class="fas fa-location-dot"></i> Cobertura de Recarga en Colombia</h2>
+  <p class="subtitle">
+    Llevamos nuestra <span class="recarga">recarga</span> de café a las principales ciudades del país,
+    garantizando frescura y rapidez en cada entrega.
+  </p>
+
+  <div class="cards">
+   <div class="card"><i class="fas fa-city"></i>Bogotá</div>
+<div class="card"><i class="fas fa-city"></i>Cali</div>
+<div class="card"><i class="fas fa-city"></i>Medellín</div>
+<div class="card"><i class="fas fa-city"></i>Barranquilla</div>
+<div class="card"><i class="fas fa-city"></i>Cartagena</div>
+<div class="card"><i class="fas fa-city"></i>Bucaramanga</div>
+  </div>
+</section>
+<!-- SOBRE NOSOTROS -->
+<section id="nosotros">
+  <h2><i class="fas fa-users"></i> Sobre Nosotros</h2>
+
+  <div class="about-box">
+    <p>
+      Somos una marca especializada en <b>recarga de café en cápsulas</b>, creada para transformar la forma en que las personas disfrutan su café diario.
+    </p>
+    <br>
+    <p>
+      Nuestro sistema de <span class="recarga">recarga</span> permite ahorrar dinero sin perder calidad, ofreciendo café premium, práctico y sostenible.
+    </p>
+    <br>
+    <p>
+      Creemos que cada taza debe ser una experiencia, por eso nuestra <b>recarga</b> está pensada para hogares, oficinas y amantes del buen café.
+    </p>
+  </div>
+</section>
+<!-- BANNER -->
+<section class="banner premium-hero">
+  <div class="premium-content">
+
+    <h2>Una nueva forma de vivir el café</h2>
+
+    <p class="premium-text">
+      Cada taza cuenta una historia. Con nuestra <span class="recarga">recarga</span>, el café deja de ser un gasto diario y se convierte en una experiencia de calidad, ahorro y placer.
+    </p>
+
+    <div class="premium-stats">
+
+      <div class="stat">
+        <i class="fas fa-mug-hot"></i>
+        <h3>+Sabor</h3>
+        <p>Café intenso y fresco en cada recarga</p>
+      </div>
+
+      <div class="stat">
+        <i class="fas fa-coins"></i>
+        <h3>+Ahorro</h3>
+        <p>Reduce costos en cada cápsula</p>
+      </div>
+
+      <div class="stat">
+        <i class="fas fa-leaf"></i>
+        <h3>+Eco</h3>
+        <p>Sistema sostenible de recarga reutilizable</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- TERMINOS Y CONDICIONES -->
+<section id="terminos">
+  <h2><i class="fas fa-file-contract"></i> Términos y Condiciones</h2>
+  <p class="subtitle">
+    Condiciones del servicio de <span class="recarga">recarga</span> de café en cápsulas.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3><i class="fas fa-circle-info"></i> Uso del servicio</h3>
+      <p>
+        El uso del sitio implica la aceptación del servicio de <span class="recarga">recarga</span> de café en cápsulas bajo estas condiciones.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3><i class="fas fa-truck"></i> Entregas</h3>
+      <p>
+        Los tiempos de entrega de la <span class="recarga">recarga</span> pueden variar según la ciudad y disponibilidad.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3><i class="fas fa-ban"></i> Devoluciones</h3>
+      <p>
+        No se realizan devoluciones en productos de <span class="recarga">recarga</span> una vez entregados, salvo fallas de fabricación.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3><i class="fas fa-rotate"></i> Cambios</h3>
+      <p>
+        La empresa puede modificar condiciones del servicio de <span class="recarga">recarga</span> sin previo aviso.
+      </p>
+    </div>
+
+  </div>
+</section>
+<!-- POLITICA DE PRIVACIDAD -->
+<section id="privacidad">
+  <h2><i class="fas fa-user-shield"></i> Política de Privacidad</h2>
+  <p class="subtitle">
+    Protección de datos en el servicio de <span class="recarga">recarga</span>.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3><i class="fas fa-database"></i> Uso de datos</h3>
+      <p>
+        Los datos se utilizan únicamente para gestionar pedidos de <span class="recarga">recarga</span> de café.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3><i class="fas fa-lock"></i> Seguridad</h3>
+      <p>
+        La información personal de clientes de <span class="recarga">recarga</span> se almacena de forma segura.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3><i class="fas fa-share-nodes"></i> No compartimos datos</h3>
+      <p>
+        No vendemos ni compartimos información relacionada con la <span class="recarga">recarga</span>.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3><i class="fas fa-envelope"></i> Solicitud de datos</h3>
+      <p>
+        Puedes solicitar la eliminación de tus datos en cualquier momento del servicio de <span class="recarga">recarga</span>.
+      </p>
+    </div>
+
+  </div>
+</section>
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 CafeFire | Experiencia Premium de Recarga en Cápsulas</p>
+</footer>
+<a class="whatsapp" href="https://wa.me/573158854372" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+const sections = document.querySelectorAll("section");
+
+function showOnScroll(){
+  sections.forEach(sec => {
+    const top = sec.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      sec.classList.add("show");
+    }
+  });
+}
+
+window.addEventListener("scroll", showOnScroll);
+showOnScroll();
+</script>
+<script>
+// menú móvil
+const toggle = document.getElementById("menu-toggle");
+const nav = document.getElementById("nav-menu");
+
+toggle.addEventListener("click", () => {
+  nav.classList.toggle("active");
+});
+
+// efecto scroll nav
+const navbar = document.getElementById("navbar");
+
+window.addEventListener("scroll", () => {
+  if(window.scrollY > 50){
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
+});
+</script>
+</body>
+</html>
